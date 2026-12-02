@@ -1,0 +1,1037 @@
+[
+  {
+    "brand": "Audi",
+    "model": "A3 Sportback 40 TFSI e",
+    "years": "2020-2024",
+    "batteryKwh": 13.0,
+    "acMaxPowerKw": 3.6,
+    "maxCurrentA": 16,
+    "phases": 1,
+    "aliases": [
+      "A3 e-tron"
+    ]
+  },
+  {
+    "brand": "Audi",
+    "model": "A3 Sportback 45 TFSI e",
+    "years": "2024-2025",
+    "batteryKwh": 19.7,
+    "acMaxPowerKw": 11.0,
+    "maxCurrentA": 16,
+    "phases": 3
+  },
+  {
+    "brand": "Audi",
+    "model": "Q3 45 TFSI e",
+    "years": "2024-2025",
+    "batteryKwh": 19.7,
+    "acMaxPowerKw": 11.0,
+    "maxCurrentA": 16,
+    "phases": 3
+  },
+  {
+    "brand": "Audi",
+    "model": "Q5 50 TFSI e",
+    "years": "2020-2024",
+    "batteryKwh": 14.1,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Audi",
+    "model": "Q5 55 TFSI e",
+    "years": "2020-2024",
+    "batteryKwh": 14.1,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Audi",
+    "model": "A6 50 TFSI e",
+    "years": "2019-2024",
+    "batteryKwh": 14.1,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Audi",
+    "model": "Q7 55 TFSI e",
+    "years": "2020-2024",
+    "batteryKwh": 17.3,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Audi",
+    "model": "Q8 60 TFSI e",
+    "years": "2020-2024",
+    "batteryKwh": 17.9,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "BMW",
+    "model": "225e Active Tourer",
+    "years": "2022-2025",
+    "batteryKwh": 14.9,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1,
+    "aliases": [
+      "Serie 2"
+    ]
+  },
+  {
+    "brand": "BMW",
+    "model": "330e",
+    "years": "2019-2024",
+    "batteryKwh": 12.0,
+    "acMaxPowerKw": 3.7,
+    "maxCurrentA": 16,
+    "phases": 1,
+    "aliases": [
+      "Serie 3"
+    ]
+  },
+  {
+    "brand": "BMW",
+    "model": "330e Touring",
+    "years": "2020-2024",
+    "batteryKwh": 12.0,
+    "acMaxPowerKw": 3.7,
+    "maxCurrentA": 16,
+    "phases": 1,
+    "aliases": [
+      "Serie 3"
+    ]
+  },
+  {
+    "brand": "BMW",
+    "model": "530e",
+    "years": "2023-2025",
+    "batteryKwh": 19.4,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1,
+    "aliases": [
+      "Serie 5"
+    ]
+  },
+  {
+    "brand": "BMW",
+    "model": "X1 xDrive30e",
+    "years": "2023-2025",
+    "batteryKwh": 14.2,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "BMW",
+    "model": "X2 xDrive25e",
+    "years": "2020-2023",
+    "batteryKwh": 10.0,
+    "acMaxPowerKw": 3.7,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "BMW",
+    "model": "X3 xDrive30e",
+    "years": "2020-2024",
+    "batteryKwh": 12.0,
+    "acMaxPowerKw": 3.7,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "BMW",
+    "model": "X5 xDrive45e",
+    "years": "2019-2023",
+    "batteryKwh": 24.0,
+    "acMaxPowerKw": 3.7,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "BMW",
+    "model": "X5 xDrive50e",
+    "years": "2023-2025",
+    "batteryKwh": 25.7,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "BYD",
+    "model": "Seal U DM-i",
+    "years": "2024-2025",
+    "batteryKwh": 18.3,
+    "acMaxPowerKw": 3.3,
+    "maxCurrentA": 16,
+    "phases": 1,
+    "aliases": [
+      "Song Plus"
+    ]
+  },
+  {
+    "brand": "BYD",
+    "model": "Song Plus DM-i",
+    "years": "2021-2024",
+    "batteryKwh": 18.3,
+    "acMaxPowerKw": 6.6,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "BYD",
+    "model": "Qin Plus DM-i",
+    "years": "2021-2024",
+    "batteryKwh": 8.3,
+    "acMaxPowerKw": 3.3,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "BYD",
+    "model": "Tang DM-i",
+    "years": "2022-2025",
+    "batteryKwh": 21.5,
+    "acMaxPowerKw": 6.6,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Chery",
+    "model": "Tiggo 7 Pro PHEV",
+    "years": "2023-2025",
+    "batteryKwh": 19.3,
+    "acMaxPowerKw": 6.6,
+    "maxCurrentA": 32,
+    "phases": 1,
+    "aliases": [
+      "Tiggo7"
+    ]
+  },
+  {
+    "brand": "Chery",
+    "model": "Tiggo 8 Pro e+",
+    "years": "2022-2025",
+    "batteryKwh": 19.3,
+    "acMaxPowerKw": 6.6,
+    "maxCurrentA": 32,
+    "phases": 1,
+    "aliases": [
+      "Tiggo8"
+    ]
+  },
+  {
+    "brand": "Citroën",
+    "model": "C5 Aircross Hybrid",
+    "years": "2020-2024",
+    "batteryKwh": 13.2,
+    "acMaxPowerKw": 3.7,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Citroën",
+    "model": "C5 X Hybrid",
+    "years": "2022-2025",
+    "batteryKwh": 12.4,
+    "acMaxPowerKw": 3.7,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Cupra",
+    "model": "Formentor e-Hybrid",
+    "years": "2021-2023",
+    "batteryKwh": 13.0,
+    "acMaxPowerKw": 3.6,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Cupra",
+    "model": "Formentor VZ e-Hybrid",
+    "years": "2024-2025",
+    "batteryKwh": 19.7,
+    "acMaxPowerKw": 11.0,
+    "maxCurrentA": 16,
+    "phases": 3
+  },
+  {
+    "brand": "Cupra",
+    "model": "Leon e-Hybrid",
+    "years": "2020-2024",
+    "batteryKwh": 13.0,
+    "acMaxPowerKw": 3.6,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "DS",
+    "model": "DS 4 E-Tense",
+    "years": "2022-2024",
+    "batteryKwh": 12.4,
+    "acMaxPowerKw": 3.7,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "DS",
+    "model": "DS 7 E-Tense",
+    "years": "2019-2024",
+    "batteryKwh": 13.2,
+    "acMaxPowerKw": 3.7,
+    "maxCurrentA": 16,
+    "phases": 1,
+    "aliases": [
+      "DS7 Crossback"
+    ]
+  },
+  {
+    "brand": "Ford",
+    "model": "Kuga PHEV",
+    "years": "2020-2024",
+    "batteryKwh": 14.4,
+    "acMaxPowerKw": 3.6,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Ford",
+    "model": "Explorer PHEV",
+    "years": "2020-2023",
+    "batteryKwh": 13.6,
+    "acMaxPowerKw": 3.7,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Honda",
+    "model": "CR-V e:PHEV",
+    "years": "2023-2025",
+    "batteryKwh": 17.7,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1,
+    "aliases": [
+      "CRV"
+    ]
+  },
+  {
+    "brand": "Hyundai",
+    "model": "Ioniq Plug-in",
+    "years": "2017-2022",
+    "batteryKwh": 8.9,
+    "acMaxPowerKw": 3.3,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Hyundai",
+    "model": "Tucson PHEV",
+    "years": "2021-2024",
+    "batteryKwh": 13.8,
+    "acMaxPowerKw": 7.2,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Hyundai",
+    "model": "Santa Fe PHEV",
+    "years": "2021-2025",
+    "batteryKwh": 13.8,
+    "acMaxPowerKw": 7.2,
+    "maxCurrentA": 32,
+    "phases": 1,
+    "aliases": [
+      "Santafe"
+    ]
+  },
+  {
+    "brand": "Jaecoo",
+    "model": "7 SHS PHEV",
+    "years": "2024-2025",
+    "batteryKwh": 18.3,
+    "acMaxPowerKw": 6.6,
+    "maxCurrentA": 32,
+    "phases": 1,
+    "aliases": [
+      "J7"
+    ]
+  },
+  {
+    "brand": "Jeep",
+    "model": "Renegade 4xe",
+    "years": "2020-2024",
+    "batteryKwh": 11.4,
+    "acMaxPowerKw": 3.7,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Jeep",
+    "model": "Compass 4xe",
+    "years": "2020-2024",
+    "batteryKwh": 11.4,
+    "acMaxPowerKw": 3.7,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Jeep",
+    "model": "Wrangler 4xe",
+    "years": "2021-2025",
+    "batteryKwh": 17.3,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Jeep",
+    "model": "Grand Cherokee 4xe",
+    "years": "2022-2025",
+    "batteryKwh": 17.3,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Kia",
+    "model": "Niro PHEV",
+    "years": "2017-2021",
+    "batteryKwh": 8.9,
+    "acMaxPowerKw": 3.3,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Kia",
+    "model": "Niro PHEV",
+    "years": "2022-2024",
+    "batteryKwh": 11.1,
+    "acMaxPowerKw": 3.3,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Kia",
+    "model": "XCeed PHEV",
+    "years": "2020-2023",
+    "batteryKwh": 8.9,
+    "acMaxPowerKw": 3.3,
+    "maxCurrentA": 16,
+    "phases": 1,
+    "aliases": [
+      "Ceed"
+    ]
+  },
+  {
+    "brand": "Kia",
+    "model": "Sportage PHEV",
+    "years": "2022-2024",
+    "batteryKwh": 13.8,
+    "acMaxPowerKw": 7.2,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Kia",
+    "model": "Sorento PHEV",
+    "years": "2021-2025",
+    "batteryKwh": 13.8,
+    "acMaxPowerKw": 7.2,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Land Rover",
+    "model": "Range Rover Evoque P300e",
+    "years": "2020-2025",
+    "batteryKwh": 15.0,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Land Rover",
+    "model": "Discovery Sport P300e",
+    "years": "2020-2025",
+    "batteryKwh": 15.0,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Land Rover",
+    "model": "Defender P400e",
+    "years": "2021-2025",
+    "batteryKwh": 19.2,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Land Rover",
+    "model": "Range Rover Velar P400e",
+    "years": "2021-2025",
+    "batteryKwh": 17.1,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Land Rover",
+    "model": "Range Rover Sport P440e",
+    "years": "2022-2025",
+    "batteryKwh": 38.2,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Land Rover",
+    "model": "Range Rover P440e",
+    "years": "2022-2025",
+    "batteryKwh": 38.2,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Lexus",
+    "model": "NX 450h+",
+    "years": "2022-2025",
+    "batteryKwh": 18.1,
+    "acMaxPowerKw": 6.6,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Lexus",
+    "model": "RX 450h+",
+    "years": "2023-2025",
+    "batteryKwh": 18.1,
+    "acMaxPowerKw": 6.6,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Lynk & Co",
+    "model": "01 PHEV",
+    "years": "2021-2024",
+    "batteryKwh": 17.6,
+    "acMaxPowerKw": 3.7,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Mazda",
+    "model": "CX-60 PHEV",
+    "years": "2022-2025",
+    "batteryKwh": 17.8,
+    "acMaxPowerKw": 7.2,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "A 250 e",
+    "years": "2020-2024",
+    "batteryKwh": 15.6,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1,
+    "aliases": [
+      "Classe A",
+      "A-Class"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "B 250 e",
+    "years": "2020-2024",
+    "batteryKwh": 15.6,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1,
+    "aliases": [
+      "Classe B",
+      "B-Class"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "CLA 250 e",
+    "years": "2020-2024",
+    "batteryKwh": 15.6,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "GLA 250 e",
+    "years": "2020-2024",
+    "batteryKwh": 15.6,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "C 300 e",
+    "years": "2022-2025",
+    "batteryKwh": 25.4,
+    "acMaxPowerKw": 11.0,
+    "maxCurrentA": 16,
+    "phases": 3,
+    "aliases": [
+      "Classe C",
+      "C-Class"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "E 300 e",
+    "years": "2023-2025",
+    "batteryKwh": 25.4,
+    "acMaxPowerKw": 11.0,
+    "maxCurrentA": 16,
+    "phases": 3,
+    "aliases": [
+      "Classe E",
+      "E-Class"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "GLC 300 e",
+    "years": "2019-2022",
+    "batteryKwh": 13.5,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "GLC 300 e",
+    "years": "2023-2025",
+    "batteryKwh": 31.2,
+    "acMaxPowerKw": 11.0,
+    "maxCurrentA": 16,
+    "phases": 3
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "GLE 350 de",
+    "years": "2020-2025",
+    "batteryKwh": 31.2,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "S 580 e",
+    "years": "2022-2025",
+    "batteryKwh": 28.6,
+    "acMaxPowerKw": 11.0,
+    "maxCurrentA": 16,
+    "phases": 3,
+    "aliases": [
+      "Classe S",
+      "S-Class"
+    ]
+  },
+  {
+    "brand": "MG",
+    "model": "HS Plug-in Hybrid",
+    "years": "2020-2024",
+    "batteryKwh": 16.6,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1,
+    "aliases": [
+      "eHS",
+      "HS PHEV"
+    ]
+  },
+  {
+    "brand": "Mini",
+    "model": "Countryman Cooper SE ALL4",
+    "years": "2017-2023",
+    "batteryKwh": 10.0,
+    "acMaxPowerKw": 3.7,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Mitsubishi",
+    "model": "Outlander PHEV",
+    "years": "2019-2021",
+    "batteryKwh": 13.8,
+    "acMaxPowerKw": 3.7,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Mitsubishi",
+    "model": "Outlander PHEV",
+    "years": "2022-2025",
+    "batteryKwh": 20.0,
+    "acMaxPowerKw": 3.7,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Mitsubishi",
+    "model": "Eclipse Cross PHEV",
+    "years": "2021-2024",
+    "batteryKwh": 13.8,
+    "acMaxPowerKw": 3.7,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Opel",
+    "model": "Astra Plug-in Hybrid",
+    "years": "2022-2025",
+    "batteryKwh": 12.4,
+    "acMaxPowerKw": 3.7,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Opel",
+    "model": "Grandland Hybrid",
+    "years": "2020-2024",
+    "batteryKwh": 13.2,
+    "acMaxPowerKw": 3.7,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Peugeot",
+    "model": "308 Hybrid",
+    "years": "2021-2024",
+    "batteryKwh": 12.4,
+    "acMaxPowerKw": 3.7,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Peugeot",
+    "model": "408 Hybrid",
+    "years": "2023-2025",
+    "batteryKwh": 12.4,
+    "acMaxPowerKw": 3.7,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Peugeot",
+    "model": "508 Hybrid",
+    "years": "2019-2024",
+    "batteryKwh": 11.8,
+    "acMaxPowerKw": 3.7,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Peugeot",
+    "model": "3008 Hybrid",
+    "years": "2020-2023",
+    "batteryKwh": 13.2,
+    "acMaxPowerKw": 3.7,
+    "maxCurrentA": 16,
+    "phases": 1,
+    "aliases": [
+      "Hybrid4"
+    ]
+  },
+  {
+    "brand": "Peugeot",
+    "model": "3008 Plug-in Hybrid",
+    "years": "2024-2025",
+    "batteryKwh": 17.2,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Peugeot",
+    "model": "5008 Plug-in Hybrid",
+    "years": "2024-2025",
+    "batteryKwh": 17.2,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Porsche",
+    "model": "Cayenne E-Hybrid",
+    "years": "2018-2023",
+    "batteryKwh": 17.9,
+    "acMaxPowerKw": 7.2,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Porsche",
+    "model": "Cayenne E-Hybrid",
+    "years": "2024-2025",
+    "batteryKwh": 25.9,
+    "acMaxPowerKw": 11.0,
+    "maxCurrentA": 16,
+    "phases": 3
+  },
+  {
+    "brand": "Porsche",
+    "model": "Panamera 4 E-Hybrid",
+    "years": "2021-2023",
+    "batteryKwh": 17.9,
+    "acMaxPowerKw": 7.2,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Renault",
+    "model": "Captur E-Tech Plug-in",
+    "years": "2020-2023",
+    "batteryKwh": 9.8,
+    "acMaxPowerKw": 3.7,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Renault",
+    "model": "Mégane E-Tech Plug-in",
+    "years": "2020-2023",
+    "batteryKwh": 9.8,
+    "acMaxPowerKw": 3.7,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Renault",
+    "model": "Rafale E-Tech 4x4 Plug-in",
+    "years": "2024-2025",
+    "batteryKwh": 22.0,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Seat",
+    "model": "Leon e-Hybrid",
+    "years": "2020-2024",
+    "batteryKwh": 13.0,
+    "acMaxPowerKw": 3.6,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Seat",
+    "model": "Tarraco e-Hybrid",
+    "years": "2021-2024",
+    "batteryKwh": 13.0,
+    "acMaxPowerKw": 3.6,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Skoda",
+    "model": "Octavia iV",
+    "years": "2020-2024",
+    "batteryKwh": 13.0,
+    "acMaxPowerKw": 3.6,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Skoda",
+    "model": "Superb iV",
+    "years": "2020-2023",
+    "batteryKwh": 13.0,
+    "acMaxPowerKw": 3.6,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Skoda",
+    "model": "Superb iV",
+    "years": "2024-2025",
+    "batteryKwh": 25.7,
+    "acMaxPowerKw": 11.0,
+    "maxCurrentA": 16,
+    "phases": 3
+  },
+  {
+    "brand": "Skoda",
+    "model": "Kodiaq iV",
+    "years": "2024-2025",
+    "batteryKwh": 25.7,
+    "acMaxPowerKw": 11.0,
+    "maxCurrentA": 16,
+    "phases": 3
+  },
+  {
+    "brand": "Suzuki",
+    "model": "Across",
+    "years": "2020-2024",
+    "batteryKwh": 18.1,
+    "acMaxPowerKw": 6.6,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Toyota",
+    "model": "Prius Plug-in",
+    "years": "2023-2024",
+    "batteryKwh": 13.6,
+    "acMaxPowerKw": 3.5,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Toyota",
+    "model": "RAV4 Plug-in",
+    "years": "2021-2024",
+    "batteryKwh": 18.1,
+    "acMaxPowerKw": 6.6,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Toyota",
+    "model": "C-HR Plug-in",
+    "years": "2024-2025",
+    "batteryKwh": 13.8,
+    "acMaxPowerKw": 3.3,
+    "maxCurrentA": 16,
+    "phases": 1,
+    "aliases": [
+      "CHR"
+    ]
+  },
+  {
+    "brand": "Volkswagen",
+    "model": "Golf GTE",
+    "years": "2020-2024",
+    "batteryKwh": 13.0,
+    "acMaxPowerKw": 3.6,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Volkswagen",
+    "model": "Golf eHybrid",
+    "years": "2024-2025",
+    "batteryKwh": 19.7,
+    "acMaxPowerKw": 11.0,
+    "maxCurrentA": 16,
+    "phases": 3
+  },
+  {
+    "brand": "Volkswagen",
+    "model": "Passat GTE",
+    "years": "2015-2022",
+    "batteryKwh": 13.0,
+    "acMaxPowerKw": 3.6,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Volkswagen",
+    "model": "Passat eHybrid",
+    "years": "2024-2025",
+    "batteryKwh": 19.7,
+    "acMaxPowerKw": 11.0,
+    "maxCurrentA": 16,
+    "phases": 3
+  },
+  {
+    "brand": "Volkswagen",
+    "model": "Tiguan eHybrid",
+    "years": "2021-2023",
+    "batteryKwh": 13.0,
+    "acMaxPowerKw": 3.6,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Volkswagen",
+    "model": "Tiguan eHybrid",
+    "years": "2024-2025",
+    "batteryKwh": 19.7,
+    "acMaxPowerKw": 11.0,
+    "maxCurrentA": 16,
+    "phases": 3
+  },
+  {
+    "brand": "Volkswagen",
+    "model": "Touareg eHybrid",
+    "years": "2020-2025",
+    "batteryKwh": 14.1,
+    "acMaxPowerKw": 7.2,
+    "maxCurrentA": 32,
+    "phases": 1
+  },
+  {
+    "brand": "Volkswagen",
+    "model": "Arteon eHybrid",
+    "years": "2021-2023",
+    "batteryKwh": 13.0,
+    "acMaxPowerKw": 3.6,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Volvo",
+    "model": "XC40 Recharge T5",
+    "years": "2020-2023",
+    "batteryKwh": 10.7,
+    "acMaxPowerKw": 3.7,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Volvo",
+    "model": "XC60 Recharge T8",
+    "years": "2022-2024",
+    "batteryKwh": 18.8,
+    "acMaxPowerKw": 3.7,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Volvo",
+    "model": "XC90 Recharge T8",
+    "years": "2022-2025",
+    "batteryKwh": 18.8,
+    "acMaxPowerKw": 3.7,
+    "maxCurrentA": 16,
+    "phases": 1
+  },
+  {
+    "brand": "Volvo",
+    "model": "S60 Recharge T8",
+    "years": "2022-2024",
+    "batteryKwh": 18.8,
+    "acMaxPowerKw": 3.7,
+    "maxCurrentA": 16,
+    "phases": 1,
+    "aliases": [
+      "V60"
+    ]
+  }
+]

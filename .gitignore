@@ -1,0 +1,7 @@
+node_modules/
+frontend/dist/
+backend/data/config.json
+backend/data/profiles.json
+*.tmp
+backend/data/web-cache.json
+backend/data/session.json

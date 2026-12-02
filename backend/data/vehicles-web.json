@@ -1,0 +1,122 @@
+[
+  {
+    "brand": "Mercedes-Benz",
+    "model": "GLC SUV (X254) GLC 350e (313 Hp) PHEV 4MATIC",
+    "years": "2024-2026",
+    "batteryKwh": 24.8,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1,
+    "estimated": [
+      "acMaxPowerKw",
+      "maxCurrentA",
+      "phases"
+    ],
+    "sources": [
+      {
+        "name": "auto-data.net",
+        "url": "https://www.auto-data.net/en/mercedes-benz-glc-suv-x254-glc-350e-313hp-plug-in-hybrid-4matic-9g-tronic-52988"
+      }
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "GLC Coupe (C254) AMG GLC 63 S E PERFORMANCE (680 Hp) PHEV 4MATIC AMG SPEEDSHIFT MCT 9G",
+    "years": "2023-2026",
+    "batteryKwh": 4.8,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1,
+    "estimated": [
+      "acMaxPowerKw",
+      "maxCurrentA",
+      "phases"
+    ],
+    "sources": [
+      {
+        "name": "auto-data.net",
+        "url": "https://www.auto-data.net/en/mercedes-benz-glc-coupe-c254-amg-glc-63-s-e-performance-680hp-plug-in-hybrid-4matic-amg-speedshift-mct-9g-49925"
+      }
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "GLC Coupe (C254) GLC 400e (381 Hp) PHEV 4MATIC",
+    "years": "2023-2026",
+    "batteryKwh": 31.2,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1,
+    "estimated": [
+      "acMaxPowerKw",
+      "maxCurrentA",
+      "phases"
+    ],
+    "sources": [
+      {
+        "name": "auto-data.net",
+        "url": "https://www.auto-data.net/en/mercedes-benz-glc-coupe-c254-glc-400e-381hp-plug-in-hybrid-4matic-9g-tronic-49052"
+      }
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "GLC Coupe (C254) GLC 300e (313 Hp) PHEV 4MATIC",
+    "years": "2023-2026",
+    "batteryKwh": 31.2,
+    "acMaxPowerKw": 7.4,
+    "maxCurrentA": 32,
+    "phases": 1,
+    "estimated": [
+      "acMaxPowerKw",
+      "maxCurrentA",
+      "phases"
+    ],
+    "sources": [
+      {
+        "name": "auto-data.net",
+        "url": "https://www.auto-data.net/en/mercedes-benz-glc-coupe-c254-glc-300e-313hp-plug-in-hybrid-4matic-9g-tronic-49050"
+      }
+    ]
+  },
+  {
+    "brand": "Volkswagen",
+    "model": "Tiguan III 1.5 TSI (272 Hp) eHybrid",
+    "years": "2024-2026",
+    "batteryKwh": 19.7,
+    "acMaxPowerKw": 7.2,
+    "maxCurrentA": 32,
+    "phases": 1,
+    "estimated": [],
+    "sources": [
+      {
+        "name": "auto-data.net",
+        "url": "https://www.auto-data.net/en/volkswagen-tiguan-iii-1.5-tsi-272hp-ehybrid-dsg-51320"
+      },
+      {
+        "name": "wikipedia.org",
+        "url": "https://en.wikipedia.org/wiki/Volkswagen_Golf_Mk7"
+      }
+    ]
+  },
+  {
+    "brand": "Volkswagen",
+    "model": "Tiguan III 1.5 TSI (204 Hp) eHybrid",
+    "years": "2024-2026",
+    "batteryKwh": 19.7,
+    "acMaxPowerKw": 7.2,
+    "maxCurrentA": 32,
+    "phases": 1,
+    "estimated": [],
+    "sources": [
+      {
+        "name": "auto-data.net",
+        "url": "https://www.auto-data.net/en/volkswagen-tiguan-iii-1.5-tsi-204hp-ehybrid-dsg-51323"
+      },
+      {
+        "name": "wikipedia.org",
+        "url": "https://en.wikipedia.org/wiki/Volkswagen_Golf_Mk7"
+      }
+    ]
+  }
+]

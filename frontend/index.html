@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>Borne de recharge</title>
+    <script>
+      // Applique la langue et le thème mémorisés avant l'affichage (évite un flash)
+      try {
+        var lang = localStorage.getItem('evse.lang');
+        var theme = localStorage.getItem('evse.theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+        if (lang === 'ar') document.documentElement.dir = 'rtl';
+        if (lang) document.documentElement.lang = lang;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

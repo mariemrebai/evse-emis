@@ -1,0 +1,20 @@
+# Service systemd (utilisateur) du backend de la borne.
+# Installation :
+#   mkdir -p ~/.config/systemd/user
+#   cp scripts/evse-backend.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now evse-backend
+#   sudo loginctl enable-linger $USER   # démarrage sans session ouverte
+[Unit]
+Description=Backend borne de recharge EVSE
+After=network.target
+
+[Service]
+WorkingDirectory=%h/evse_ui/backend
+ExecStart=/usr/bin/node src/server.js
+Restart=always
+RestartSec=3
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=default.target

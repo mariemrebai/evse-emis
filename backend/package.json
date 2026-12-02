@@ -1,0 +1,21 @@
+{
+  "name": "evse-backend",
+  "version": "1.0.0",
+  "description": "Backend de la borne de recharge : API REST, lecture des MFM (Modbus RTU / RS485), pilotage STM32",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@serialport/parser-readline": "^12.0.0",
+    "express": "^5.1.0",
+    "modbus-serial": "^8.0.17",
+    "serialport": "^12.0.0"
+  }
+}
