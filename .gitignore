@@ -5,3 +5,6 @@ backend/data/profiles.json
 *.tmp
 backend/data/web-cache.json
 backend/data/session.json
+mobile/dist/
+mobile/dist-native/
+mobile/release/

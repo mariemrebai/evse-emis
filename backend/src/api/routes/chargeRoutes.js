@@ -10,10 +10,12 @@
  *   POST /api/session/release -> libère la borne après une recharge terminée
  *   GET  /api/station         -> borne libre/occupée + puissance disponible maintenant
  *   GET  /api/measurements    -> courants lus sur les MFM
+ *   GET  /api/station/status  -> état complet lu sur le bus RS485 : STM32
+ *                                (registres décodés), MFM, alertes (défauts)
  */
 import { Router } from 'express';
 
-export function chargeRoutes(charging, sessions) {
+export function chargeRoutes(charging, sessions, monitor) {
   const router = Router();
 
   router.post('/charge/prepare', async (req, res) => {
@@ -38,6 +40,11 @@ export function chargeRoutes(charging, sessions) {
 
   router.get('/station', async (_req, res) => {
     res.json(await charging.readStation());
+  });
+
+  router.get('/station/status', (_req, res) => {
+    res.set('Cache-Control', 'no-store');
+    res.json(monitor.snapshot());
   });
 
   router.get('/measurements', async (_req, res) => {

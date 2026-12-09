@@ -22,6 +22,7 @@ import { SocRing } from '../components/SocRing.jsx';
 import { avatarHue, vehicleLabel } from '../utils/format.js';
 import { isBusy, useSession } from '../hooks/useSession.js';
 import { BusyBadge } from './SessionScreen.jsx';
+import { blockingAlerts, useStationStatus } from '../hooks/useStationStatus.jsx';
 
 /** Heure courante, rafraîchie toutes les 15 s. */
 function useNow() {
@@ -83,6 +84,10 @@ function OccupiedView({ session }) {
 function Brand({ busy }) {
   const { t, formatTime } = usePreferences();
   const now = useNow();
+  const { status } = useStationStatus();
+  const faulted = blockingAlerts(status).length > 0;
+  const dotClass = faulted ? 'status-dot--fault' : busy ? 'status-dot--busy' : '';
+  const label = faulted ? t('alerts.title') : busy ? t('session.busy') : t('app.available');
   return (
     <div className="brand">
       <span className="brand__logo">
@@ -91,8 +96,7 @@ function Brand({ busy }) {
       <div className="brand__text">
         <strong>{t('app.title')}</strong>
         <span className="brand__status">
-          <span className={`status-dot ${busy ? 'status-dot--busy' : ''}`} />{' '}
-          {busy ? t('session.busy') : t('app.available')} · {formatTime(now)}
+          <span className={`status-dot ${dotClass}`} /> {label} · {formatTime(now)}
         </span>
       </div>
     </div>

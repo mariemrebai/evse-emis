@@ -1,0 +1,14 @@
+# Démarrage du bureau en MODE BORNE (copié dans ~/.config/labwc/autostart
+# par scripts/mode.sh borne). Remplace le bureau Raspberry (pas de barre des
+# tâches, pas d'icônes) : seule l'interface de la borne est affichée.
+
+# Configuration des écrans (résolution, rotation) comme le bureau normal
+/usr/bin/kanshi &
+
+# Interface en plein écran ; relancée automatiquement si Chromium se ferme
+/usr/bin/lwrespawn /home/evse/evse_ui/scripts/start-kiosk.sh &
+
+# Veille : écran éteint après 5 min sans toucher, rallumé au premier toucher.
+# Garder la même durée que SCREEN_SLEEP_MS dans frontend/src/App.jsx.
+SCREEN_OFF_S=300
+/usr/bin/swayidle -w timeout $SCREEN_OFF_S '/usr/bin/wlopm --off "*"' resume '/usr/bin/wlopm --on "*"' &

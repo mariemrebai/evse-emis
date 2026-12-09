@@ -19,27 +19,36 @@ import { AutoDataSource } from './services/web/autoDataSource.js';
 import { WikipediaSource } from './services/web/wikipediaSource.js';
 import { WebVehicleFinder } from './services/web/webVehicleFinder.js';
 import { SessionService } from './services/sessionService.js';
+import { MonitoredConsumptionMeter, SimulatedStationMonitor, StationMonitor } from './services/stationMonitor.js';
 
 /** Wikipédia demande aux robots de s'identifier (politique User-Agent de Wikimedia). */
 const WIKIPEDIA_USER_AGENT = 'EVSE-Kiosk/1.0 (borne de recharge ; recherche de fiches techniques vehicule) node-fetch';
 
-/** Crée le matériel réel ou simulé selon config.mode. */
+/**
+ * Crée le matériel réel ou simulé selon config.mode.
+ * En mode "hardware", la STM32 et les deux MFM partagent un seul bus RS485 :
+ * le StationMonitor l'interroge en continu et tout le reste lit son cache.
+ */
 async function createHardware(config, logger) {
   if (config.mode === 'hardware') {
     // Import dynamique : les modules série ne sont chargés qu'en mode matériel.
-    const { ModbusConsumptionMeter } = await import('./services/hardware/modbusConsumptionMeter.js');
-    const { Stm32Charger } = await import('./services/hardware/stm32Charger.js');
-    return {
-      meter: new ModbusConsumptionMeter(config.rs485, config.meters),
-      charger: new Stm32Charger(config.stm32),
-    };
+    const { ModbusBus } = await import('./services/hardware/modbusBus.js');
+    const { Stm32ModbusCharger } = await import('./services/hardware/stm32ModbusCharger.js');
+    // Délai d'attente propre à un esclave (facultatif) : stm32.timeoutMs, meters[].timeoutMs
+    const slaveTimeoutsMs = {};
+    for (const device of [config.stm32, ...config.meters]) {
+      if (device.timeoutMs) slaveTimeoutsMs[device.slaveId] = device.timeoutMs;
+    }
+    const bus = new ModbusBus(config.rs485, { slaveTimeoutsMs });
+    const charger = new Stm32ModbusCharger(bus, config.stm32, logger);
+    const monitor = new StationMonitor({ bus, charger, meters: config.meters, settings: config.monitor, logger });
+    logger.info(`Mode MATÉRIEL : bus RS485 ${config.rs485.path}`);
+    return { meter: new MonitoredConsumptionMeter(monitor), charger, monitor };
   }
   logger.warn('Mode SIMULATION : aucune communication avec les MFM ni la STM32.');
   const charger = new SimulatedCharger(logger);
-  return {
-    meter: new SimulatedConsumptionMeter(config.meters, charger),
-    charger,
-  };
+  const meter = new SimulatedConsumptionMeter(config.meters, charger);
+  return { meter, charger, monitor: new SimulatedStationMonitor(meter) };
 }
 
 /**
@@ -63,7 +72,8 @@ export async function createContainer(dataDir, logger = console) {
     cache: webCache,
     logger,
   });
-  const { meter, charger } = await createHardware(config, logger);
+  const { meter, charger, monitor } = await createHardware(config, logger);
+  monitor.start();
 
   // Horloge de la session : accélérée en simulation pour voir la recharge avancer
   const factor = config.mode === 'simulation' ? (config.simulation?.timeFactor ?? 1) : 1;
@@ -75,7 +85,9 @@ export async function createContainer(dataDir, logger = console) {
     chargerSettings: config.charger,
     filePath: join(dataDir, 'session.json'),
     clock: () => t0 + (Date.now() - t0) * factor,
+    monitor,
     logger,
+    mobilePublicUrl: config.mobile?.publicUrl ?? '',
   });
   await sessions.init();
 
@@ -87,9 +99,10 @@ export async function createContainer(dataDir, logger = console) {
     charger,
     calculator,
     chargerSettings: config.charger,
+    monitor,
     logger,
   });
   const settings = new SettingsService(config, configRepository);
 
-  return { config, profiles, vehicles, webFinder, sessions, charging, settings };
+  return { config, profiles, vehicles, webFinder, sessions, charging, settings, monitor };
 }

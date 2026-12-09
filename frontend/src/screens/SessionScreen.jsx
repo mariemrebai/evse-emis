@@ -6,6 +6,10 @@
  *   completed : récapitulatif, puis « Terminer » libère la borne
  *
  * Les données viennent de GET /api/session (rafraîchi toutes les 2 s).
+ * En attente du véhicule, les étapes du branchement (câble, verrou, signal
+ * pilote, demande du véhicule, contacteur) sont lues en direct sur la STM32
+ * (GET /api/station/status), comme dans le document technique (section 7).
+ * En fin de recharge, le message de débranchement suit l'état du verrou.
  */
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -19,6 +23,61 @@ import { SocRing } from '../components/SocRing.jsx';
 import { Avatar } from '../components/Avatar.jsx';
 import { ConfirmDialog } from '../components/ConfirmDialog.jsx';
 import { ErrorMessage } from '../components/ErrorMessage.jsx';
+import { MobileQrDialog } from '../components/MobileQrDialog.jsx';
+import { useStationStatus } from '../hooks/useStationStatus.jsx';
+import { plugSteps, unplugStatus } from '../utils/pilot.js';
+
+/**
+ * Étapes du branchement lues en direct sur la STM32 (document technique,
+ * section 7, étapes 6 à 10). null si la carte n'est pas lue (simulation,
+ * carte muette) : l'écran affiche alors les consignes fixes.
+ */
+function PlugProgress({ s }) {
+  const { t, formatNumber } = usePreferences();
+  return (
+    <ol className="plug-steps">
+      {plugSteps(s).map(({ key, state, detailKey, params }) => (
+        <li key={key} className={`plug-steps__step plug-steps__step--${state}`}>
+          <span className="plug-steps__mark">
+            {state === 'done' ? <Icon name="check" size={18} strokeWidth={3} /> : <span className="plug-steps__dot" />}
+          </span>
+          <span className="plug-steps__text">
+            {t(`session.live.${key}`)}
+            {detailKey && (
+              <small dir="auto">
+                {t(`session.live.detail.${detailKey}`, {
+                  ...params,
+                  a: Number.isInteger(params?.a) ? params.a : formatNumber(params?.a, 1),
+                })}
+              </small>
+            )}
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** Pendant la recharge : verrou, câble et courant réellement consommé. */
+function LiveChips({ s, currentA }) {
+  const { t, formatNumber } = usePreferences();
+  return (
+    <div className="live-chips">
+      {s.lock.state === 'LOCKED' && (
+        <span className="chip chip--ok">
+          <Icon name="lock" size={16} /> {t('session.lockedChip')}
+        </span>
+      )}
+      {s.pp.cableA > 0 && <span className="chip">{t('session.cableChip', { a: s.pp.cableA })}</span>}
+      <span className="chip" dir="auto">
+        {t('session.currentChip', {
+          measured: formatNumber(currentA, 1),
+          offered: formatNumber(s.offeredCurrentMa / 1000, 1),
+        })}
+      </span>
+    </div>
+  );
+}
 
 /** Pastille « Borne occupée » (aussi utilisée sur l'accueil). */
 export function BusyBadge() {
@@ -36,6 +95,10 @@ export function SessionScreen() {
   const { session, error: pollError, refresh } = useSession(2000);
   const [error, setError] = useState(null);
   const [confirmStop, setConfirmStop] = useState(false);
+  const [showQr, setShowQr] = useState(false);
+  const { status: station } = useStationStatus();
+  // État de la STM32 si elle est lue sur le bus (absent en simulation ou carte muette)
+  const stm32 = station?.stm32?.online ? station.stm32.status : null;
 
   // Plus de session (libérée, expirée) -> accueil
   useEffect(() => {
@@ -89,6 +152,9 @@ export function SessionScreen() {
               <span className="soc-ring__goal" dir="ltr">
                 <Icon name="battery" size={16} /> {t('session.target')} {session.targetSoc} %
               </span>
+              {/* Le Pi estime le % à partir de l'énergie mesurée : la voiture ne le transmet
+                  pas par le signal CP (il faudra ISO 15118). */}
+              {status !== 'waiting' && <span className="soc-ring__estimated">{t('session.estimated')}</span>}
             </SocRing>
             <p className="session__who" dir="auto">
               <Avatar name={session.name} size="sm" />
@@ -99,6 +165,11 @@ export function SessionScreen() {
                 </small>
               </span>
             </p>
+            {session.mobileUrl && status !== 'completed' && (
+              <Button variant="secondary" icon="phone" onClick={() => setShowQr(true)}>
+                {t('session.followOnPhone')}
+              </Button>
+            )}
           </section>
 
           {/* Informations selon l'état */}
@@ -109,15 +180,20 @@ export function SessionScreen() {
                   <Icon name="plug" size={40} />
                 </span>
                 <h2 className="session__title">{t('session.waitingTitle')}</h2>
-                <p className="muted">{t('session.waitingText')}</p>
-                <ol className="how-to">
-                  {['step1', 'step2', 'step3'].map((step, i) => (
-                    <li key={step}>
-                      <span className="how-to__num">{i + 1}</span>
-                      {t(`result.${step}`)}
-                    </li>
-                  ))}
-                </ol>
+                {/* Les étapes en direct remplacent le texte d'explication (place sur l'écran 10") */}
+                {!stm32 && <p className="muted">{t('session.waitingText')}</p>}
+                {stm32 ? (
+                  <PlugProgress s={stm32} />
+                ) : (
+                  <ol className="how-to">
+                    {['step1', 'step2', 'step3'].map((step, i) => (
+                      <li key={step}>
+                        <span className="how-to__num">{i + 1}</span>
+                        {t(`result.${step}`)}
+                      </li>
+                    ))}
+                  </ol>
+                )}
                 <Button variant="ghost-danger" large icon="x" onClick={stop}>
                   {t('common.cancel')}
                 </Button>
@@ -140,6 +216,7 @@ export function SessionScreen() {
                     </span>
                   )}
                 </div>
+                {stm32 && <LiveChips s={stm32} currentA={session.currentA} />}
                 <Button variant="ghost-danger" large icon="x" onClick={() => setConfirmStop(true)}>
                   {t('session.stop')}
                 </Button>
@@ -148,10 +225,21 @@ export function SessionScreen() {
 
             {status === 'completed' && (
               <>
-                <span className="session__icon session__icon--done">
-                  <Icon name="check" size={40} strokeWidth={2.6} />
-                </span>
-                <h2 className="session__title">{t('session.doneTitle')}</h2>
+                {session.endReason === 'fault' ? (
+                  <>
+                    <span className="session__icon session__icon--fault">
+                      <Icon name="alert" size={40} strokeWidth={2.4} />
+                    </span>
+                    <h2 className="session__title">{t('session.faultTitle')}</h2>
+                  </>
+                ) : (
+                  <>
+                    <span className="session__icon session__icon--done">
+                      <Icon name="check" size={40} strokeWidth={2.6} />
+                    </span>
+                    <h2 className="session__title">{t('session.doneTitle')}</h2>
+                  </>
+                )}
                 <p className="muted">{t(`session.endReasons.${session.endReason ?? 'target'}`)}</p>
                 <div className="tiles tiles--2">
                   <div className="tile">
@@ -165,9 +253,14 @@ export function SessionScreen() {
                     <small>{t('session.elapsed')}</small>
                   </div>
                 </div>
-                <p className="session__unplug">
-                  <Icon name="plug" size={20} /> {t('session.unplug')}
-                </p>
+                {(() => {
+                  const unplug = unplugStatus(stm32, station?.alerts);
+                  return (
+                    <p className={`session__unplug session__unplug--${unplug}`}>
+                      <Icon name={unplug === 'unplug' ? 'plug' : 'lock'} size={20} /> {t(`session.${unplug}`)}
+                    </p>
+                  );
+                })()}
                 <Button large icon="check" onClick={release}>
                   {t('session.finish')}
                 </Button>
@@ -178,6 +271,10 @@ export function SessionScreen() {
           </section>
         </div>
       </main>
+
+      {showQr && session.mobileUrl && (
+        <MobileQrDialog url={session.mobileUrl} onClose={() => setShowQr(false)} />
+      )}
 
       {confirmStop && (
         <ConfirmDialog

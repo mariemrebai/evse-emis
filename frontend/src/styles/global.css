@@ -1597,6 +1597,10 @@ p {
   color: #fff;
   background: var(--primary);
 }
+.session__icon--fault {
+  color: #fff;
+  background: var(--danger);
+}
 @keyframes pulse-soft {
   50% {
     transform: scale(1.06);
@@ -2571,4 +2575,355 @@ body {
   color: var(--text);
   background: none;
   border-radius: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* QR code « Suivre sur mon téléphone »                               */
+/* ------------------------------------------------------------------ */
+.qr-dialog .dialog__message {
+  margin-bottom: 16px;
+}
+.qr-dialog__icon {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+.qr-dialog__code {
+  width: 300px;
+  height: 300px;
+  padding: 12px;
+  background: #ffffff; /* fond blanc : indispensable pour la lecture, même en thème sombre */
+  border-radius: var(--radius-sm);
+}
+.qr-dialog__code svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.qr-dialog__text {
+  margin: 16px 0 24px;
+  font-size: 0.85rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Bandeau de défaut de la borne (tous les écrans)                     */
+/* ------------------------------------------------------------------ */
+.station-alert {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  flex-shrink: 0;
+  color: #ffffff;
+  background: var(--danger);
+  box-shadow: var(--shadow-sm);
+}
+.station-alert__icon {
+  display: grid;
+  place-items: center;
+  animation: pulse-alert 1.6s ease-in-out infinite;
+}
+.station-alert__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 1rem;
+}
+.station-alert__text strong {
+  font-size: 1.1rem;
+}
+.station-alert__more {
+  font-weight: 500;
+  opacity: 0.85;
+}
+@keyframes pulse-alert {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* Étapes du branchement lues sur la STM32 (écran de recharge, en attente) */
+.plug-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.plug-steps__step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 2px 0 10px;
+  color: var(--text-muted);
+}
+/* Trait vertical entre deux étapes */
+.plug-steps__step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 32px;
+  bottom: 0;
+  inset-inline-start: 15px;
+  width: 2px;
+  background: var(--surface-2);
+}
+.plug-steps__step--done:not(:last-child)::after {
+  background: var(--primary);
+}
+.plug-steps__mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--surface-2);
+}
+.plug-steps__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.45;
+}
+.plug-steps__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 4px;
+  font-weight: 600;
+}
+.plug-steps__text small {
+  font-weight: 500;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+.plug-steps__step--done {
+  color: var(--text);
+}
+.plug-steps__step--done .plug-steps__mark {
+  color: #fff;
+  background: var(--primary);
+}
+.plug-steps__step--active {
+  color: var(--primary);
+}
+.plug-steps__step--active .plug-steps__mark {
+  background: var(--primary-soft);
+}
+.plug-steps__step--active .plug-steps__dot {
+  opacity: 1;
+  animation: pulse-alert 1.2s ease-in-out infinite;
+}
+
+/* Pendant la recharge : verrou, câble, courant */
+.live-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.live-chips .chip {
+  padding: 6px 14px;
+  font-size: 0.85rem;
+}
+
+.soc-ring__estimated {
+  margin-top: 2px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: lowercase;
+}
+
+/* Fin de recharge : câble encore verrouillé */
+.session__unplug--unlocking {
+  color: var(--text-muted);
+}
+.session__unplug--keepLocked {
+  color: var(--danger);
+}
+
+/* ------------------------------------------------------------------ */
+/* Diagnostic de la borne (technicien)                                 */
+/* ------------------------------------------------------------------ */
+.chip--danger {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+.diag {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+.diag-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+}
+.diag-grid--top {
+  grid-template-columns: 320px 1fr;
+}
+.diag-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 22px;
+}
+.diag-card .card__title {
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.diag-card .card__title .chip {
+  margin-inline-start: auto;
+}
+.diag-card--danger {
+  border-color: var(--danger);
+}
+.diag-state {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-width: 2px;
+}
+.diag-state__value {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.diag-state__label {
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+.diag-state--ok {
+  border-color: var(--primary);
+}
+.diag-state--ok .diag-state__value {
+  color: var(--primary);
+}
+.diag-state--danger {
+  border-color: var(--danger);
+}
+.diag-state--danger .diag-state__value {
+  color: var(--danger);
+}
+.diag-state--warning .diag-state__value {
+  color: var(--warning);
+}
+.diag-state--accent,
+.diag-state--idle {
+  border-color: var(--accent);
+}
+.diag-state--accent .diag-state__value,
+.diag-state--idle .diag-state__value {
+  color: var(--accent);
+}
+.diag-nominal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+  font-weight: 600;
+  color: var(--primary);
+}
+.diag-alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.diag-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+}
+.diag-alert > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.diag-alert--error {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+.diag-alert--warning {
+  color: var(--warning);
+  background: var(--warning-soft);
+}
+.diag-alert strong {
+  color: var(--text);
+}
+.diag-alert__hint {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.diag-subtitle {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.diag-metrics {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+.tile--danger {
+  border-color: var(--danger);
+}
+.tile--danger b {
+  color: var(--danger);
+}
+.diag-pill {
+  display: inline-block;
+  min-width: 80px;
+  padding: 3px 12px;
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border-radius: 999px;
+}
+.diag-pill--on {
+  color: var(--primary-text);
+  background: var(--primary);
+}
+.diag-pill--danger {
+  color: #ffffff;
+  background: var(--danger);
+}
+.diag-registers {
+  margin: 0;
+  font-family: ui-monospace, 'DejaVu Sans Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.diag-alert__bit {
+  margin-inline-start: 8px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.detail-row {
+  align-items: center;
+}
+.status-dot--fault {
+  background: var(--danger) !important;
+}
+
+/* Veille : voile noir au-dessus de tout, absorbe le toucher de réveil */
+.sleep-shield {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #000;
+  cursor: none;
+  touch-action: none;
 }

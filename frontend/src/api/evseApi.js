@@ -28,6 +28,8 @@ export const evseApi = {
   releaseSession: () => request('/session/release', { method: 'POST' }),
   getMeasurements: () => request('/measurements'),
   getStation: () => request('/station'),
+  /** État lu sur le bus RS485 : STM32 (registres décodés), MFM, alertes. */
+  getStationStatus: () => request('/station/status'),
 
   // --- Paramètres ---
   unlockSettings: (pin) => request('/settings/unlock', { method: 'POST', body: { pin } }),

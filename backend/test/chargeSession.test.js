@@ -81,3 +81,30 @@ test('service : borne occupée, arrêt de la STM32 en fin de recharge', async ()
   await service.release();
   assert.equal(service.view().status, 'idle');
 });
+
+test('service : un défaut STM32 termine la session même en attente du véhicule', async () => {
+  let alerts = [];
+  const stops = [];
+  const service = new SessionService({
+    meter: { readAll: async () => [{ role: 'borne', currentA: 0 }] },
+    charger: { stopCharge: async () => stops.push('stop') },
+    grid,
+    chargerSettings: { efficiency: 0.9 },
+    clock: () => 0,
+    pollMs: 0,
+    monitor: { alerts: () => alerts },
+    logger: { info() {}, warn() {}, error() {} },
+  });
+  await service.start(profile, plan);
+
+  // Carte muette : la STM32 se protège seule, la session continue
+  alerts = [{ severity: 'error', code: 'CHARGER_OFFLINE' }];
+  await service.tick();
+  assert.equal(service.view().status, 'waiting');
+
+  alerts = [{ severity: 'error', code: 'FAULT_EMERGENCY_STOP' }];
+  await service.tick();
+  assert.equal(service.view().status, 'completed');
+  assert.equal(service.view().endReason, 'fault');
+  assert.equal(stops.length, 1); // autorisation retirée (registre 13 bit 0 = 0)
+});

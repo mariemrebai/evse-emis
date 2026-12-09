@@ -21,6 +21,13 @@ export const DEFAULT_CONFIG = {
     timeFactor: 20,
   },
 
+  // Application mobile (PWA) de suivi de la recharge, accessible depuis Internet
+  // via un tunnel (Cloudflare Tunnel). publicUrl = adresse publique du tunnel,
+  // ex. "https://borne.mondomaine.tn". Vide : pas de QR code sur la borne.
+  mobile: {
+    publicUrl: '',
+  },
+
   // Code demandé pour accéder à l'écran Paramètres
   settingsPin: '1234',
 
@@ -40,43 +47,42 @@ export const DEFAULT_CONFIG = {
     defaultTargetSoc: 100, // % visé si l'utilisateur ne le précise pas
   },
 
-  // Bus RS485 partagé par les deux centrales de mesure
+  // Bus RS485 Modbus RTU partagé par la STM32 et les deux MFM (Pi = maître).
+  // path : adaptateur USB-RS485. Pour tester sans matériel, mettre le lien du
+  // simulateur (tools/modbus-sim) : "/run/user/1000/evse-rs485".
   rs485: {
-    path: '/dev/ttyUSB0',
+    path: '/dev/serial/by-id/usb-Silicon_Labs_CP2103_USB_to_UART_Bridge_Controller_0001-if00-port0',
     baudRate: 9600,
     parity: 'none', // 'none' | 'even' | 'odd'
     dataBits: 8,
     stopBits: 1,
-    timeoutMs: 500,
+    // Chaque esclave est traité jusqu'au bout (question + réponse complète)
+    // avant de passer au suivant :
+    timeoutMs: 5000, // attente max de la réponse d'un esclave (ms), sauf réglage propre
+    interFrameDelayMs: 50, // silence entre deux échanges (ms) : l'esclave suivant est prêt
+    openDelayMs: 200, // pause après l'ouverture du port, avant la 1re trame (ms)
   },
 
-  // Centrales de mesure (MFM). Registres par défaut : Eastron SDM630
-  // (input registers, float32 : courant phase 1/2/3 en 0x06/0x08/0x0A).
-  // role "consommation" -> pris en compte dans Iconsommation
-  // role "borne"        -> lu pour information, non soustrait
+  // Centrales de mesure Selec MFM384-R-C (table Modbus fixe, voir mfm384.js).
+  // role "consommation" -> compté dans Iconsommation (calcul de Irecharge)
+  // role "borne"        -> courant de la borne, recopié dans le registre 5 de la STM32
+  // timeoutMs (facultatif) : délai d'attente propre à cet esclave, ex.
+  //   { name: 'MFM borne', slaveId: 5, role: 'borne', timeoutMs: 2000 }
   meters: [
-    {
-      name: 'MFM installation',
-      slaveId: 1,
-      role: 'consommation',
-      functionCode: 4, // 3 = holding registers, 4 = input registers
-      currentRegisters: [0x0006, 0x0008, 0x000a],
-      wordOrder: 'big', // ordre des mots du float32 : 'big' | 'little'
-    },
-    {
-      name: 'MFM borne',
-      slaveId: 2,
-      role: 'borne',
-      functionCode: 4,
-      currentRegisters: [0x0006, 0x0008, 0x000a],
-      wordOrder: 'big',
-    },
+    { name: 'MFM installation', slaveId: 10, role: 'consommation' },
+    { name: 'MFM borne', slaveId: 5, role: 'borne' },
   ],
 
-  // Liaison UART vers la carte STM32
+  // Carte STM32 : table registreModbus.txt (registres Holding 0 à 14)
+  // timeoutMs (facultatif) : délai d'attente propre à la STM32
   stm32: {
-    path: '/dev/ttyAMA0',
-    baudRate: 115200,
-    timeoutMs: 1000,
+    slaveId: 14,
+  },
+
+  // Cadence d'interrogation du bus
+  monitor: {
+    stm32PollMs: 500,
+    meterPollMs: 1000,
+    offlineAfterFailures: 3, // échecs consécutifs avant de déclarer un équipement hors ligne
   },
 };

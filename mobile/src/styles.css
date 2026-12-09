@@ -1,0 +1,552 @@
+/*
+ * Styles de l'application mobile — mêmes couleurs que la borne.
+ * Thème clair/sombre selon le réglage du téléphone.
+ */
+:root {
+  color-scheme: dark;
+  --bg: #0a101d;
+  --bg-glow: rgba(16, 185, 129, 0.14);
+  --surface: #121a2b;
+  --surface-2: #1a2438;
+  --border: #26334b;
+  --text: #eef2f8;
+  --text-muted: #8d9bb3;
+  --primary: #10b981;
+  --primary-strong: #34d399;
+  --primary-soft: rgba(16, 185, 129, 0.14);
+  --primary-text: #03251a;
+  --accent: #38bdf8;
+  --danger: #f43f5e;
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.16);
+  --ring-track: #1f2a40;
+  --radius: 22px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #f2f5fa;
+    --bg-glow: rgba(16, 185, 129, 0.12);
+    --surface: #ffffff;
+    --surface-2: #f1f4f9;
+    --border: #dce3ee;
+    --text: #0f172a;
+    --text-muted: #5c6b83;
+    --primary: #059669;
+    --primary-strong: #047857;
+    --primary-soft: rgba(5, 150, 105, 0.1);
+    --primary-text: #ffffff;
+    --accent: #0284c7;
+    --danger: #e11d48;
+    --warning: #d97706;
+    --warning-soft: rgba(217, 119, 6, 0.12);
+    --ring-track: #e5eaf2;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Arabic', sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--text);
+  background: radial-gradient(120% 60% at 50% 0%, var(--bg-glow), transparent 70%), var(--bg);
+  background-attachment: fixed;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ---------------------------------------------------------------- */
+/* Mise en page                                                     */
+/* ---------------------------------------------------------------- */
+.app {
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+}
+
+.topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.lang {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.lang button {
+  min-width: 36px;
+  height: 30px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.lang button.is-active {
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  padding: 16px 0 12px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.footer__offline {
+  color: var(--warning);
+  font-weight: 600;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- */
+/* Anneau de batterie                                               */
+/* ---------------------------------------------------------------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-top: 22px;
+}
+
+.ring {
+  position: relative;
+  width: min(260px, 72vw);
+  aspect-ratio: 1;
+}
+
+.ring svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ring__track,
+.ring__fill {
+  fill: none;
+}
+
+.ring__track {
+  stroke: var(--ring-track);
+}
+
+.ring__fill {
+  stroke: url(#ring-gradient);
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.8s ease;
+}
+
+.ring--high .ring__stop-a { stop-color: #34d399; }
+.ring--high .ring__stop-b { stop-color: #0ea5e9; }
+.ring--mid .ring__stop-a { stop-color: #fbbf24; }
+.ring--mid .ring__stop-b { stop-color: #f97316; }
+.ring--low .ring__stop-a { stop-color: #fb7185; }
+.ring--low .ring__stop-b { stop-color: #e11d48; }
+
+.ring--charging .ring__fill {
+  animation: ring-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes ring-pulse {
+  50% {
+    filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.55));
+  }
+}
+
+.ring__target {
+  fill: var(--text-muted);
+}
+
+.ring__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.hero__soc {
+  font-size: 4.2rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero__soc small {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-inline-start: 2px;
+  color: var(--text-muted);
+}
+
+.hero__target {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.hero__who {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Pastille d'état */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  background: var(--surface-2);
+}
+
+.pill__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.pill--charging {
+  color: var(--primary-strong);
+  background: var(--primary-soft);
+}
+
+.pill--charging .pill__dot {
+  animation: blink 1.4s ease-in-out infinite;
+}
+
+.pill--waiting {
+  color: var(--accent);
+}
+
+.pill--completed {
+  color: var(--primary-strong);
+  background: var(--primary-soft);
+}
+
+.pill--expired {
+  color: var(--warning);
+  background: var(--warning-soft);
+}
+
+.pill--ended {
+  color: var(--text-muted);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Informations                                                     */
+/* ---------------------------------------------------------------- */
+.remaining {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.remaining__value {
+  font-size: 2.2rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+}
+
+.note--done {
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+  background: var(--primary-soft);
+}
+
+.note--warn {
+  border-color: color-mix(in srgb, var(--warning) 45%, var(--border));
+  background: var(--warning-soft);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.stat b {
+  font-size: 1.25rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- */
+/* Boutons                                                          */
+/* ---------------------------------------------------------------- */
+.btn {
+  min-height: 52px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 16px;
+  font-weight: 700;
+  background: var(--primary);
+  color: var(--primary-text);
+}
+
+.btn:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+
+.btn--done {
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+  opacity: 1 !important;
+}
+
+.btn--ghost {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+a.btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn--small {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+}
+
+.install {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  text-align: start;
+}
+
+/* ---------------------------------------------------------------- */
+/* Accueil (pas encore de QR code scanné)                           */
+/* ---------------------------------------------------------------- */
+.welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8vh;
+  padding: 32px 22px;
+  text-align: center;
+}
+
+.welcome h1 {
+  margin: 8px 0 0;
+  font-size: 1.4rem;
+}
+
+.welcome p {
+  margin: 0 0 8px;
+}
+
+.welcome__art {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 28px;
+  background: var(--primary-soft);
+}
+
+.welcome__art svg {
+  fill: none;
+  stroke: var(--primary-strong);
+  stroke-width: 4;
+}
+
+.welcome__art path {
+  fill: var(--primary-strong);
+  stroke: none;
+}
+
+.loading {
+  margin: 30vh auto 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 4px solid var(--ring-track);
+  border-top-color: var(--primary);
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Scanner / coller le lien (application Android)                    */
+/* ---------------------------------------------------------------- */
+.link-input {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.paste {
+  display: flex;
+  gap: 8px;
+}
+
+.paste input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.paste a.btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn--small {
+  min-height: 44px;
+}
+
+.link-btn {
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  text-decoration: underline;
+  font-size: 0.9rem;
+}
+
+.error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 0.9rem;
+}
+
+.install {
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+}

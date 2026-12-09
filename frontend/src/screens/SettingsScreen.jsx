@@ -130,6 +130,7 @@ function LiveMeasurements({ imaxA, safetyMarginA }) {
 /** Étape 2 : formulaire Imax / marge. */
 function GridSettingsStep({ pin }) {
   const { t } = usePreferences();
+  const navigate = useNavigate();
   const rules = useMemo(
     () => ({
       imaxA: { numeric: true, maxLength: 5 },
@@ -202,6 +203,9 @@ function GridSettingsStep({ pin }) {
           )}
           <Button large icon="check" onClick={save}>
             {t('settings.save')}
+          </Button>
+          <Button variant="secondary" icon="activity" onClick={() => navigate('/diagnostic', { state: { unlocked: true } })}>
+            {t('settings.diagnostic')}
           </Button>
         </div>
         <LiveMeasurements imaxA={info?.imaxA} safetyMarginA={info?.safetyMarginA} />

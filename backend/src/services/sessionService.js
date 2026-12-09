@@ -9,7 +9,13 @@
  *
  * La session est enregistrée dans data/session.json : après une coupure
  * de courant du Raspberry, la borne sait qu'elle était occupée.
+ *
+ * Application mobile : chaque session reçoit un jeton secret aléatoire
+ * (`accessToken`). La borne l'affiche dans un QR code ; seul le téléphone
+ * qui l'a scanné peut suivre la recharge (viewForToken). Le jeton n'est
+ * plus valable dès que la borne est libérée.
  */
+import { randomBytes, timingSafeEqual } from 'node:crypto';
 import {
   ACTIVE_STATUSES,
   BUSY_STATUSES,
@@ -33,8 +39,12 @@ export class SessionService {
    * @param {string} [deps.filePath]      fichier de sauvegarde de la session
    * @param {() => number} [deps.clock]   horloge (accélérée en simulation)
    * @param {number} [deps.pollMs]
+   * @param {string} [deps.mobilePublicUrl] adresse publique de l'application mobile (QR code)
+   * @param {object} [deps.monitor] StationMonitor : défauts signalés par la STM32
    */
-  constructor({ meter, charger, grid, chargerSettings, filePath = null, clock = Date.now, pollMs = 2000, logger = console, rules = DEFAULT_SESSION_RULES }) {
+  constructor({ meter, charger, grid, chargerSettings, filePath = null, clock = Date.now, pollMs = 2000, logger = console, rules = DEFAULT_SESSION_RULES, mobilePublicUrl = '', monitor = null }) {
+    this.monitor = monitor;
+    this.mobilePublicUrl = mobilePublicUrl.replace(/\/+$/, '');
     this.meter = meter;
     this.charger = charger;
     this.grid = grid;
@@ -62,12 +72,29 @@ export class SessionService {
     return Boolean(this.session && BUSY_STATUSES.includes(this.session.status));
   }
 
+  /** Vue pour l'écran de la borne (réseau local uniquement) : inclut le lien mobile. */
   view() {
+    const view = sessionView(this.session, this.clock());
+    const token = this.session?.accessToken;
+    if (token && this.mobilePublicUrl) view.mobileUrl = `${this.mobilePublicUrl}/m/#t=${token}`;
+    return view;
+  }
+
+  /**
+   * Vue pour l'application mobile : uniquement si le jeton correspond
+   * à la session en cours. Sinon null (session libérée ou jeton faux).
+   */
+  viewForToken(token) {
+    const expected = this.session?.accessToken;
+    if (!expected || typeof token !== 'string') return null;
+    const a = Buffer.from(token);
+    const b = Buffer.from(expected);
+    if (a.length !== b.length || !timingSafeEqual(a, b)) return null;
     return sessionView(this.session, this.clock());
   }
 
   async start(profile, plan) {
-    this.session = createSession(profile, plan, this.clock());
+    this.session = { ...createSession(profile, plan, this.clock()), accessToken: randomBytes(18).toString('base64url') };
     await this.#save();
     this.#startMonitoring();
     this.logger.info(`Session démarrée pour "${profile.name}" (${plan.chargeCurrentA} A) : en attente du véhicule`);
@@ -83,6 +110,19 @@ export class SessionService {
       if (now - (this.session.endedAt ?? now) > AUTO_RELEASE_MS || this.session.status === 'expired') {
         await this.release();
       }
+      return;
+    }
+
+    // Défaut signalé par la STM32 (en attente du véhicule ou en recharge) : elle
+    // a déjà ouvert le contacteur, la session se termine avec le motif « défaut »
+    // (document technique, section 10). Carte muette : on ne conclut rien, la
+    // STM32 continue de protéger la borne seule.
+    const faults = (this.monitor?.alerts() ?? []).filter((a) => a.severity === 'error' && a.code !== 'CHARGER_OFFLINE');
+    if (faults.length > 0) {
+      this.logger.warn(`Session "${this.session.name}" interrompue : ${faults.map((a) => a.code).join(', ')}`);
+      await this.#stopCharger();
+      this.session = { ...this.session, status: 'completed', endedAt: now, endReason: 'fault', remainingH: 0 };
+      await this.#save();
       return;
     }
 

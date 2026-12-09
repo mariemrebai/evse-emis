@@ -1,0 +1,15 @@
+# Cloudflare Tunnel : rend l'application mobile accessible depuis Internet
+# SANS ouvrir de port sur la box et SANS exposer le reste de l'API.
+#
+# Copier dans ~/.cloudflared/config.yml puis remplacer <TUNNEL_ID> et le
+# nom de domaine (voir README, section « Application mobile »).
+tunnel: <TUNNEL_ID>
+credentials-file: /home/evse/.cloudflared/<TUNNEL_ID>.json
+
+ingress:
+  # Seules l'application mobile (/m/) et sa route en lecture seule passent.
+  - hostname: borne.mondomaine.tn
+    path: ^/(m(/.*)?|api/mobile/.*)$
+    service: http://localhost:3000
+  # Tout le reste (profils, paramètres, démarrage de la recharge...) : refusé.
+  - service: http_status:404
